@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C6 – Exercice de bac : le lancer de javelot</title>
+<style>
+:root{
+  --bg:#fffbe6;          /* jaune très clair */
+  --card:#ffffff;
+  --ink:#14213d;         /* bleu nuit très foncé */
+  --muted:#3d4a66;
+  --blue:#0b4f8a;        /* bleu : repère principal */
+  --blue-bg:#e6f0fa;
+  --orange:#8a4600;      /* orange brûlé : conseils / mise en valeur */
+  --orange-bg:#fff0d9;
+  --line:#9fb3c8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:20px;line-height:1.55}
+header{background:var(--blue);color:#fff;padding:14px 24px;position:sticky;top:0;z-index:10;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:24px;font-weight:700;flex:1 1 auto}
+header .tools button{font:inherit;font-size:17px;background:#fff;color:var(--blue);border:2px solid #fff;
+  border-radius:8px;padding:5px 14px;cursor:pointer;font-weight:600;margin-left:8px}
+header .tools button:hover,header .tools button:focus-visible{background:var(--blue-bg);outline:3px solid #ffd27a}
+main{max-width:1150px;margin:0 auto;padding:24px 20px 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px 26px;margin:22px 0}
+.enonce{border-left:10px solid var(--blue)}
+.enonce h2,.question h2{margin:0 0 10px;font-size:22px;color:var(--blue)}
+.enonce-grid{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.enonce-grid .txt{flex:1 1 520px}
+.enonce-grid figure{flex:0 1 380px;margin:0;text-align:center}
+.enonce-grid img{max-width:100%;height:auto;border:2px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:16px;color:var(--muted);margin-top:4px}
+.q-text{font-size:21px;font-weight:600}
+.q-text .lettre{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:0 12px;margin-right:10px}
+button.reveal{font:inherit;font-size:19px;font-weight:700;background:var(--blue);color:#fff;border:3px solid var(--blue);
+  border-radius:10px;padding:8px 22px;margin:12px 12px 4px 0;cursor:pointer}
+button.reveal:hover,button.reveal:focus-visible{background:#08395f;outline:4px solid #ffd27a}
+button.conseil-btn{font:inherit;font-size:17px;font-weight:600;background:var(--orange-bg);color:var(--orange);
+  border:2px solid var(--orange);border-radius:10px;padding:6px 16px;margin:12px 0 4px;cursor:pointer}
+button.conseil-btn:hover,button.conseil-btn:focus-visible{outline:4px solid #ffd27a}
+.answer{display:none;margin-top:14px;background:var(--blue-bg);border:2px solid var(--blue);border-left:10px solid var(--blue);
+  border-radius:10px;padding:16px 24px;font-size:22px;line-height:1.7}
+.answer.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.answer h3{margin:16px 0 4px;font-size:22px;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:2px}
+.answer h3:first-child{margin-top:0}
+.answer p{margin:6px 0}
+.eq{text-align:center;margin:8px 0;font-size:24px}
+.final{display:inline-block;border:3px solid var(--blue);background:#fff;border-radius:8px;padding:2px 16px;font-weight:700}
+.note{font-size:18px;color:var(--muted)}
+.conseil{display:none;margin-top:10px;background:var(--orange-bg);border:2px solid var(--orange);border-left:10px solid var(--orange);
+  border-radius:10px;padding:12px 20px;font-size:18px;line-height:1.6}
+.conseil.show{display:block}
+.conseil strong.t{color:var(--orange)}
+.conseil ul{margin:6px 0 0 20px;padding:0}
+/* maths */
+i{font-style:italic}
+sub,sup{font-size:.72em;line-height:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .25em}
+.frac>span:last-child{padding:0 .25em}
+.sqrt{white-space:nowrap}
+.sqrt .rad{border-top:2px solid currentColor;padding:0 .15em}
+.vec{position:relative;display:inline-block;font-style:italic}
+.vec::before{content:"\2192";position:absolute;top:-.62em;left:.05em;font-size:.75em;font-style:normal;line-height:1}
+.hint{font-size:17px;color:var(--muted);text-align:center;margin-top:30px}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 6px;background:#fff;font-size:16px}
+@media print{header{position:static}.answer,.conseil{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏹 C6 – Exercice de bac : le lancer de javelot</h1>
+  <div class="tools">
+    <button onclick="showAll(true)">Tout afficher</button>
+    <button onclick="showAll(false)">Tout masquer</button>
+  </div>
+</header>
+
+<main>
+
+<section class="card enonce">
+  <h2>Énoncé</h2>
+  <div class="enonce-grid">
+    <div class="txt">
+      <p>On lance un javelot depuis une hauteur de <b>h = 2,05 m</b> par rapport au sol, avec un angle de
+        <b>α = 50°</b> par rapport à l’horizontale.</p>
+      <p>On prendra l’accélération de la pesanteur <b><i>g</i> = 9,81 m·s<sup>−2</sup></b>.</p>
+      <p>Les portées des meilleurs lanceurs aux championnats du monde se situent typiquement entre ≈ 64–66 m (femmes)
+        et ≈ 88–90 m (hommes). Pour cet exercice, on choisit une vitesse de lancement représentative d’un lancer
+        féminin de haut niveau : <b><i>v</i><sub>0</sub> = 25,2 m·s<sup>−1</sup></b>.</p>
+    </div>
+    <figure>
+      <img src="fig1.jpg" alt="Figure 1 : repère (O, x, y), javelot lancé depuis la hauteur h avec le vecteur vitesse initiale V0 faisant l'angle alpha avec l'horizontale">
+      <figcaption>Figure 1 – Repère et conditions initiales</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== QUESTION a ===================== -->
+<section class="card question" id="qa">
+  <h2>Question 1</h2>
+  <div class="q-text"><span class="lettre">a</span>Calculer le temps de vol du javelot.</div>
+
+  <button class="reveal" data-target="ans-a">Afficher la réponse</button>
+  <button class="conseil-btn" data-conseil="c-a">💡 Conseils pour le travail à la maison</button>
+
+  <div class="conseil" id="c-a">
+    <strong class="t">Conseils :</strong>
+    <ul>
+      <li>Avant de regarder la correction, <b>écris toi-même</b> la méthode : système, référentiel, force(s), 2<sup>e</sup> loi de Newton.</li>
+      <li>Le « temps de vol » est la durée entre le lancer (<i>t</i> = 0) et l’arrivée au sol, c’est-à-dire quand <b><i>y</i> = 0</b> (et non quand le javelot est au sommet !).</li>
+      <li>Pour trouver <i>y</i>(<i>t</i>), il faut <b>intégrer deux fois</b> l’accélération, en utilisant les conditions initiales pour déterminer chaque constante.</li>
+      <li>Tu obtiens une équation du second degré : <b>deux solutions</b>, dont une seule a un sens physique (<i>t</i> &gt; 0).</li>
+      <li>Calculatrice : vérifie qu’elle est en mode <b>degrés</b> pour sin 50° et cos 50°.</li>
+    </ul>
+  </div>
+
+  <div class="answer" id="ans-a">
+    <h3>1. Bilan et 2<sup>e</sup> loi de Newton</h3>
+    <p><b>Système :</b> le javelot, de masse <i>m</i>. <b>Référentiel :</b> terrestre, supposé galiléen.<br>
+       <b>Bilan des forces :</b> seul le poids <span class="vec">P</span> (frottements de l’air négligés).</p>
+    <p>La 2<sup>e</sup> loi de Newton donne :</p>
+    <div class="eq"><span class="vec">P</span> = <i>m</i>·<span class="vec">a</span> &nbsp;soit&nbsp; <i>m</i>·<span class="vec">g</span> = <i>m</i>·<span class="vec">a</span> &nbsp;soit&nbsp;
+      <span class="vec">a</span> = <span class="vec">g</span> = −<i>g</i>·<span class="vec">j</span></div>
+    <p>Coordonnées de l’accélération : &nbsp;<i>a<sub>x</sub></i> = 0 &nbsp;et&nbsp; <i>a<sub>y</sub></i> = −<i>g</i></p>
+
+    <h3>2. Conditions initiales (à <i>t</i> = 0)</h3>
+    <p><i>x</i>(0) = 0 &nbsp;;&nbsp; <i>y</i>(0) = <i>h</i> &nbsp;;&nbsp;
+       <i>v</i><sub>0<i>x</i></sub> = <i>v</i><sub>0</sub>·cos α &nbsp;;&nbsp; <i>v</i><sub>0<i>y</i></sub> = <i>v</i><sub>0</sub>·sin α</p>
+
+    <h3>3. Première intégration : le vecteur vitesse</h3>
+    <div class="eq"><i>v<sub>x</sub></i>(<i>t</i>) = <i>C</i><sub>1</sub> &nbsp;; &nbsp;<i>v<sub>x</sub></i>(0) = <i>v</i><sub>0</sub>·cos α = <i>C</i><sub>1</sub>
+       &nbsp;⟹&nbsp; <b><i>v<sub>x</sub></i> = <i>v</i><sub>0</sub>·cos α</b></div>
+    <div class="eq"><i>v<sub>y</sub></i>(<i>t</i>) = −<i>g</i>·<i>t</i> + <i>C</i><sub>2</sub> &nbsp;; &nbsp;<i>v<sub>y</sub></i>(0) = <i>v</i><sub>0</sub>·sin α = <i>C</i><sub>2</sub>
+       &nbsp;⟹&nbsp; <b><i>v<sub>y</sub></i> = −<i>g</i>·<i>t</i> + <i>v</i><sub>0</sub>·sin α</b></div>
+
+    <h3>4. Seconde intégration : les équations horaires</h3>
+    <div class="eq"><i>x</i>(<i>t</i>) = <i>v</i><sub>0</sub>·cos α·<i>t</i> + <i>C</i><sub>3</sub> &nbsp;; &nbsp;<i>x</i>(0) = 0 = <i>C</i><sub>3</sub>
+       &nbsp;⟹&nbsp; <b><i>x</i>(<i>t</i>) = <i>v</i><sub>0</sub>·cos α·<i>t</i></b></div>
+    <div class="eq"><i>y</i>(<i>t</i>) = −<span class="frac"><span>1</span><span>2</span></span><i>g</i>·<i>t</i><sup>2</sup> + <i>v</i><sub>0</sub>·sin α·<i>t</i> + <i>C</i><sub>4</sub> &nbsp;; &nbsp;<i>y</i>(0) = <i>h</i> = <i>C</i><sub>4</sub></div>
+    <div class="eq"><b><i>y</i>(<i>t</i>) = −<span class="frac"><span>1</span><span>2</span></span><i>g</i>·<i>t</i><sup>2</sup> + <i>v</i><sub>0</sub>·sin α·<i>t</i> + <i>h</i></b></div>
+    <p class="note">Pour cette question, seule <i>y</i>(<i>t</i>) est utile ; <i>x</i>(<i>t</i>) servira à la question b.</p>
+
+    <h3>5. Instant d’arrivée au sol : <i>y</i>(<i>t</i><sub>sol</sub>) = 0</h3>
+    <div class="eq">−<span class="frac"><span>1</span><span>2</span></span><i>g</i>·<i>t</i><sub>sol</sub><sup>2</sup> + <i>v</i><sub>0</sub>·sin α·<i>t</i><sub>sol</sub> + <i>h</i> = 0</div>
+    <p>Application numérique :</p>
+    <div class="eq">−<span class="frac"><span>1</span><span>2</span></span> × 9,81 × <i>t</i><sub>sol</sub><sup>2</sup> + 25,2 × sin 50° × <i>t</i><sub>sol</sub> + 2,05 = 0</div>
+    <div class="eq">−4,91·<i>t</i><sub>sol</sub><sup>2</sup> + 19,3·<i>t</i><sub>sol</sub> + 2,05 = 0</div>
+    <p>Équation du second degré <i>a</i>·<i>t</i><sup>2</sup> + <i>b</i>·<i>t</i> + <i>c</i> = 0 avec
+       <i>a</i> = −4,91 ; <i>b</i> = 19,3 ; <i>c</i> = 2,05.</p>
+    <div class="eq">Δ = <i>b</i><sup>2</sup> − 4<i>ac</i> = 19,3<sup>2</sup> − 4 × (−4,91) × 2,05 ≈ 412,8</div>
+    <div class="eq"><i>t</i><sub>1</sub> = <span class="frac"><span>−<i>b</i> − <span class="sqrt">√<span class="rad">Δ</span></span></span><span>2<i>a</i></span></span>
+      = <span class="frac"><span>−19,3 − <span class="sqrt">√<span class="rad">412,8</span></span></span><span>2 × (−4,91)</span></span> ≈ 4,03 s</div>
+    <div class="eq"><i>t</i><sub>2</sub> = <span class="frac"><span>−<i>b</i> + <span class="sqrt">√<span class="rad">Δ</span></span></span><span>2<i>a</i></span></span>
+      = <span class="frac"><span>−19,3 + <span class="sqrt">√<span class="rad">412,8</span></span></span><span>2 × (−4,91)</span></span> ≈ −0,10 s</div>
+    <p>Seule la valeur positive a un sens physique (le lancer a lieu à <i>t</i> = 0) :</p>
+    <div class="eq"><span class="final"><i>t</i><sub>sol</sub> ≈ 4,0 s</span></div>
+    <p class="note">Sans arrondi intermédiaire, on trouve 4,04 s : le résultat reste « environ 4 s ».</p>
+  </div>
+</section>
+
+<!-- ===================== QUESTION b ===================== -->
+<section class="card question" id="qb">
+  <h2>Question 2</h2>
+  <div class="q-text"><span class="lettre">b</span>Retrouver sa portée.</div>
+
+  <button class="reveal" data-target="ans-b">Afficher la réponse</button>
+  <button class="conseil-btn" data-conseil="c-b">💡 Conseils pour le travail à la maison</button>
+
+  <div class="conseil" id="c-b">
+    <strong class="t">Conseils :</strong>
+    <ul>
+      <li>La <b>portée</b> est la distance horizontale parcourue entre le point de lancer et le point d’impact : c’est <i>x</i>(<i>t</i><sub>sol</sub>).</li>
+      <li>Réutilise l’équation horaire <i>x</i>(<i>t</i>) établie à la question a, avec la valeur de <i>t</i><sub>sol</sub> trouvée.</li>
+      <li>Pour limiter les erreurs d’arrondi, garde plus de chiffres significatifs dans ton calcul et n’arrondis qu’à la fin.</li>
+      <li>Vérifie l’ordre de grandeur : l’énoncé annonce des portées de 64 à 66 m pour les meilleures lanceuses. Ton résultat est-il cohérent ?</li>
+    </ul>
+  </div>
+
+  <div class="answer" id="ans-b">
+    <h3>Portée = abscisse du javelot à l’arrivée au sol</h3>
+    <div class="eq"><i>x</i><sub>p</sub> = <i>x</i>(<i>t</i><sub>sol</sub>) = <i>v</i><sub>0</sub>·cos α·<i>t</i><sub>sol</sub></div>
+    <div class="eq"><i>x</i><sub>p</sub> = 25,2 × cos 50° × 4,03 ≈ 65 m</div>
+    <div class="eq"><span class="final"><i>x</i><sub>p</sub> ≈ 65 m</span></div>
+    <p><b>Cohérence :</b> cette valeur est bien comprise entre 64 et 66 m, la portée typique des meilleures lanceuses.</p>
+  </div>
+</section>
+
+<p class="hint">Astuce de projection : touches <kbd>Espace</kbd> ou <kbd>→</kbd> pour afficher la réponse suivante, <kbd>←</kbd> pour masquer la dernière.</p>
+</main>
+
+<script>
+(function(){
+  var answers=[].slice.call(document.querySelectorAll('.answer'));
+  function btnFor(a){return document.querySelector('button.reveal[data-target="'+a.id+'"]');}
+  function setAns(a,on){
+    a.classList.toggle('show',on);
+    var b=btnFor(a); if(b) b.textContent=on?'Masquer la réponse':'Afficher la réponse';
+  }
+  document.querySelectorAll('button.reveal').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=document.getElementById(b.dataset.target);
+      var on=!a.classList.contains('show'); setAns(a,on);
+      if(on) a.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  document.querySelectorAll('button.conseil-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.conseil).classList.toggle('show');
+    });
+  });
+  window.showAll=function(on){
+    answers.forEach(function(a){setAns(a,on);});
+    document.querySelectorAll('.conseil').forEach(function(c){c.classList.toggle('show',on);});
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    var next=function(){for(var i=0;i<answers.length;i++){if(!answers[i].classList.contains('show')){setAns(answers[i],true);answers[i].scrollIntoView({behavior:'smooth',block:'nearest'});return;}}};
+    var prev=function(){for(var i=answers.length-1;i>=0;i--){if(answers[i].classList.contains('show')){setAns(answers[i],false);return;}}};
+    if(e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}
+  });
+  // image manquante : message discret
+  var img=document.querySelector('img[src="fig1.jpg"]');
+  if(img) img.addEventListener('error',function(){img.alt='[fig1.jpg manquante : à placer dans le même dossier que ce fichier]';img.style.padding='20px';});
+})();
+</script>
+</body>
+</html>
